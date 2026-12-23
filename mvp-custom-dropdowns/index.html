@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<title>Home — OK Travel International</title>
+</head>
+<body data-title="title_home">
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html">OK TRAVEL<small>INTERNATIONAL · JAPAN</small></a>
+    <nav class="main">
+      <a href="routes.html" data-i18n="nav_routes">Routes</a>
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="contact.html" data-i18n="nav_contact">Enquire</a>
+      <div class="dd" id="langDD">
+        <button type="button" class="dd-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+          <span class="dd-label" id="langLabel">English</span>
+          <svg class="dd-chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </button>
+        <ul class="dd-menu" id="langMenu" role="listbox" aria-label="Language"></ul>
+      </div>
+      <div class="dd" id="curDD">
+        <button type="button" class="dd-btn" id="curBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Currency">
+          <span class="dd-label" id="curLabel">USD $</span>
+          <svg class="dd-chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </button>
+        <ul class="dd-menu" id="curMenu" role="listbox" aria-label="Currency"></ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg"><img class="on" src="images/kyoto.webp" alt=""><img src="images/okinawa.webp" alt=""><img src="images/kix-osaka.webp" alt=""></div>
+  <div class="wrap">
+    <div class="hero-slide on">
+      <div class="kicker" data-i18n="hero_kicker">JAPAN · PRIVATE CHARTER</div>
+      <h1 data-i18n="hero_h">Japan, at your own pace.</h1>
+      <p class="lede" data-i18n="hero_p">Private car charter with a local driver across Japan, from Hokkaido to Okinawa. No rushing, no crowds — your day, your route.</p>
+      <div class="hero-cta"><a class="btn" href="routes.html" data-i18n="hero_cta1">View routes</a></div>
+    </div>
+    <div class="hero-slide">
+      <div class="kicker" data-i18n="hero2_kicker">OKINAWA · SEASONAL ESCAPE</div>
+      <h1 data-i18n="hero2_h">The first sakura season in Japan.</h1>
+      <p class="lede" data-i18n="hero2_p">Before spring reaches the mainland, Okinawa’s hills turn deep pink. Chase the earliest blossoms in a private car with our local driver.</p>
+      <div class="hero-cta"><a class="btn" href="routes.html" data-i18n="hero_cta1">View routes</a></div>
+    </div>
+    <div class="hero-slide">
+      <div class="kicker" data-i18n="hero3_kicker">AIRPORT TRANSFERS · DOOR TO DOOR</div>
+      <h1 data-i18n="hero3_h">From arrival to your hotel, effortlessly.</h1>
+      <p class="lede" data-i18n="hero3_p">No trains, no transfers. Step straight from arrivals into a private car with our local driver.</p>
+      <div class="hero-cta"><a class="btn" href="routes.html" data-i18n="hero_cta1">View routes</a></div>
+    </div>
+    <p class="hero-note" data-i18n="hero_note">Book directly on this site and pay securely by card via Stripe.</p>
+    <div class="hero-dots" id="heroDots"><button aria-label="slide 1"></button><button aria-label="slide 2"></button><button aria-label="slide 3"></button></div>
+  </div>
+</div>
+
+<main class="wrap">
+<section>
+  <div class="sec-head">
+    <div class="kicker">OK TRAVEL</div>
+    <h2 data-i18n="home_intro_h">A private car, a local driver, and a day that bends to you.</h2>
+    <p data-i18n="home_intro_p">We are a small Kansai team with our own vehicles and drivers. No shared rides, no fixed group timetable — tell us where you want to go, and we build the day around you.</p>
+  </div>
+
+</section>
+
+<section style="padding-top:0">
+  <div class="sec-head">
+    <div class="kicker" data-i18n="kicker_regions">REGIONS</div>
+    <h2 data-i18n="reg_h">Explore Japan by region</h2>
+    <p data-i18n="reg_mvp_p">Two regions for now — Kansai and Tokyo. Pick one to see its routes. More regions coming soon.</p>
+  </div>
+  <div class="split-panel">
+    <!-- MVP Jan 11: one panel, split diagonally — Kansai photo left, Tokyo photo right. No map on the MVP homepage. The 8-region map (v10 archive) and the two zoomed region SVGs (versions/mvp-split-map snapshot) stay saved for the full-map return. -->
+    <a class="split-half split-half--kansai" href="routes.html#kansai">
+      <img src="images/kyoto.webp" alt="Kyoto — Kinkaku-ji">
+      <span class="split-half-text">
+        <span class="split-name" data-i18n="reg_kansai">Kansai</span>
+        <span class="split-dest" data-i18n="reg_kansai_d">Osaka, Kyoto, Nara, Kobe.</span>
+        <span class="split-link" data-i18n="view_routes">View routes &rarr;</span>
+      </span>
+    </a>
+    <a class="split-half split-half--tokyo" href="routes.html#tokyo">
+      <img src="images/tokyo.webp" alt="Tokyo — Senso-ji (Kaminarimon)">
+      <span class="split-half-text">
+        <span class="split-name" data-i18n="reg_tokyo">Tokyo</span>
+        <span class="split-dest" data-i18n="reg_tokyo_d">Tokyo, Yokohama, Nikko, Hakone.</span>
+        <span class="split-link" data-i18n="view_routes">View routes &rarr;</span>
+      </span>
+    </a>
+    <svg class="split-divider" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="64" y1="0" x2="40" y2="100" vector-effect="non-scaling-stroke"/></svg>
+  </div>
+</section>
+
+<section>
+  <div class="trust-strip">
+    <div><b data-i18n="t1b">Licensed operator</b><span data-i18n="t1s">Green-plate vehicles</span></div>
+    <div><b data-i18n="t2b">Real photos</b><span data-i18n="t2s">Our own cars &amp; drivers</span></div>
+    <div><b data-i18n="t3b">Travel registration</b><span data-i18n="t3s">Registration no. — to be added</span></div>
+    <div><b data-i18n="t4b">English support</b><span data-i18n="t4s">Reply within 24 hours</span></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="sec-head">
+    <div class="kicker" data-i18n="kicker_services">SERVICES</div>
+    <h2 data-i18n="svc_h">What we do</h2>
+  </div>
+  <div class="svc-strip">
+    <div><h3><a href="routes.html" data-i18n="cat_charter">Charter Day Trips</a></h3><p data-i18n="cat_charter_d">A private car and driver for the day — go where you want, at your pace.</p></div>
+    <div><h3><a href="routes.html" data-i18n="cat_airport">Airport Transfers</a></h3><p data-i18n="cat_airport_d">Door-to-door airport pickup and drop-off. No trains, no luggage drag.</p></div>
+    <div><h3><a href="routes.html" data-i18n="cat_multi">Multi-Day Tours</a></h3><p data-i18n="cat_multi_d">Multi-day journeys with stays along the way — built around you.</p></div>
+    <div><h3><a href="routes.html" data-i18n="cat_companion">Companion Service</a></h3><p data-i18n="cat_companion_d">A local companion to walk with you — guiding, translating, photos.</p></div>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>OK TRAVEL INTERNATIONAL</h4>
+      <p data-i18n="foot1">Kansai private car charter &amp; custom tours.<br>Osaka, Japan</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot2h">Company</h4>
+      <p data-i18n="foot2">Company name, address and travel registration number to be added once confirmed.</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot3h">Contact</h4>
+      <p data-i18n="foot3">Enquiries via the form on the Contact page.<br>We reply within 24 hours.</p>
+    </div>
+  </div>
+  <p class="copy" data-i18n="copy">© 2026 OK Travel International. All rights reserved.</p>
+</footer>
+<script src="i18n.js"></script>
+</body>
+</html>

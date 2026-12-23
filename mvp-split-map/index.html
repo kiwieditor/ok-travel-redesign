@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<title>Home — OK Travel International</title>
+</head>
+<body data-title="title_home">
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html">OK TRAVEL<small>INTERNATIONAL · JAPAN</small></a>
+    <nav class="main">
+      <a href="routes.html" data-i18n="nav_routes">Routes</a>
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="contact.html" data-i18n="nav_contact">Enquire</a>
+      <button class="langbtn" onclick="toggleLang()">中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg"><img class="on" src="images/kyoto.webp" alt=""><img src="images/okinawa.webp" alt=""><img src="images/kix-osaka.webp" alt=""></div>
+  <div class="wrap">
+    <div class="hero-slide on">
+      <div class="kicker" data-i18n="hero_kicker">JAPAN · PRIVATE CHARTER</div>
+      <h1 data-i18n="hero_h">Japan, at your own pace.</h1>
+      <p class="lede" data-i18n="hero_p">Private car charter with a local driver across Japan, from Hokkaido to Okinawa. No rushing, no crowds — your day, your route.</p>
+      <div class="hero-cta"><a class="btn" href="routes.html" data-i18n="hero_cta1">View routes</a></div>
+    </div>
+    <div class="hero-slide">
+      <div class="kicker" data-i18n="hero2_kicker">OKINAWA · SEASONAL ESCAPE</div>
+      <h1 data-i18n="hero2_h">The first sakura season in Japan.</h1>
+      <p class="lede" data-i18n="hero2_p">Before spring reaches the mainland, Okinawa’s hills turn deep pink. Chase the earliest blossoms in a private car with our local driver.</p>
+      <div class="hero-cta"><a class="btn" href="routes.html" data-i18n="hero_cta1">View routes</a></div>
+    </div>
+    <div class="hero-slide">
+      <div class="kicker" data-i18n="hero3_kicker">AIRPORT TRANSFERS · DOOR TO DOOR</div>
+      <h1 data-i18n="hero3_h">From arrival to your hotel, effortlessly.</h1>
+      <p class="lede" data-i18n="hero3_p">No trains, no transfers. Step straight from arrivals into a private car with our local driver.</p>
+      <div class="hero-cta"><a class="btn" href="routes.html" data-i18n="hero_cta1">View routes</a></div>
+    </div>
+    <p class="hero-note" data-i18n="hero_note">Book directly on this site and pay securely by card via Stripe.</p>
+    <div class="hero-dots" id="heroDots"><button aria-label="slide 1"></button><button aria-label="slide 2"></button><button aria-label="slide 3"></button></div>
+  </div>
+</div>
+
+<main class="wrap">
+<section>
+  <div class="sec-head">
+    <div class="kicker">OK TRAVEL</div>
+    <h2 data-i18n="home_intro_h">A private car, a local driver, and a day that bends to you.</h2>
+    <p data-i18n="home_intro_p">We are a small Kansai team with our own vehicles and drivers. No shared rides, no fixed group timetable — tell us where you want to go, and we build the day around you.</p>
+  </div>
+
+</section>
+
+<section>
+  <div class="trust-strip">
+    <div><b data-i18n="t1b">Licensed operator</b><span data-i18n="t1s">Green-plate vehicles</span></div>
+    <div><b data-i18n="t2b">Real photos</b><span data-i18n="t2s">Our own cars &amp; drivers</span></div>
+    <div><b data-i18n="t3b">Travel registration</b><span data-i18n="t3s">Registration no. — to be added</span></div>
+    <div><b data-i18n="t4b">English support</b><span data-i18n="t4s">Reply within 24 hours</span></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="sec-head">
+    <div class="kicker" data-i18n="kicker_regions">REGIONS</div>
+    <h2 data-i18n="reg_h">Explore Japan by region</h2>
+    <p data-i18n="reg_mvp_p">Two regions for now — Kansai and Tokyo. Pick one to see its routes. More regions coming soon.</p>
+  </div>
+  <div class="split-map">
+    <a class="split-card" href="routes.html#kansai">
+      <img class="split-photo" src="images/kyoto.webp" alt="Kyoto — Kinkaku-ji">
+      <div class="split-map-area">
+    <svg class="split-svg" viewBox="161.9 394.8 82.2 105.9" role="img" aria-label="Kansai map">
+      <path class="jp-pref" data-pref="JP-26" d="M192.8,410.5L189.3,411.5L187.0,408.5L187.4,405.7L189.6,406.0L198.8,400.8L201.5,404.2L197.8,410.5L199.8,408.0L199.5,410.6L202.2,411.3L201.8,414.0L202.8,412.2L204.4,412.8L204.3,411.4L202.7,411.8L202.6,409.9L206.4,407.9L206.3,413.3L208.6,416.8L216.2,417.8L218.2,421.0L219.1,420.4L217.9,431.5L219.7,434.1L219.3,436.3L221.7,436.3L221.9,437.9L224.5,439.1L224.5,443.8L221.2,441.7L220.1,443.7L215.8,442.9L213.2,436.1L210.8,434.9L211.3,433.1L209.0,435.4L207.0,434.0L207.2,432.3L203.9,431.6L204.1,426.8L200.7,426.2L200.4,424.9L197.6,425.1L196.7,421.6L193.8,422.5L189.3,419.6L189.6,415.7L193.2,415.7L192.8,410.5Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-25" d="M228.4,404.1L232.6,405.6L233.8,410.1L235.5,409.6L236.4,410.8L237.8,416.4L235.7,422.3L238.1,425.9L235.3,435.8L231.6,437.7L227.2,435.9L226.5,439.4L224.5,440.4L221.7,436.3L219.3,436.3L219.7,434.1L217.7,430.2L219.2,420.7L216.1,418.2L217.7,415.5L220.1,415.8L221.7,411.2L223.8,412.3L224.5,410.8L227.0,410.8L227.2,408.7L229.0,409.4L228.4,404.1Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-30" d="M208.6,457.9L212.5,456.7L213.2,460.8L215.0,462.6L212.4,463.3L209.1,468.1L212.0,472.4L211.4,477.1L213.6,475.8L218.8,476.2L219.0,479.3L221.7,482.6L224.0,483.1L223.0,486.0L221.6,486.4L222.3,488.8L217.2,492.0L216.0,494.7L215.9,492.6L205.9,490.0L202.2,485.2L204.4,483.2L199.2,480.7L196.3,476.7L193.5,476.8L195.3,473.6L193.8,473.0L197.2,470.7L194.2,469.1L196.3,467.6L195.6,466.6L198.3,465.9L193.6,461.5L194.0,459.8L196.6,461.0L208.6,457.9Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-30" d="M191.9,460.9L192.5,460.3L191.9,460.9Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-30" d="M220.9,473.1L223.8,471.7L222.6,474.8L220.5,475.0L220.9,473.1Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-30" d="M219.8,475.6L219.6,477.5L219.8,475.6Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-30" d="M218.2,494.0L217.6,492.8L219.2,493.1L218.2,494.0Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-27" d="M203.5,430.2L203.9,431.6L207.4,432.4L207.0,434.0L209.0,435.4L211.3,433.1L210.8,434.9L212.2,434.8L215.5,439.8L212.4,447.7L213.4,455.7L207.9,458.5L207.2,457.5L195.2,461.1L194.7,459.4L198.6,458.2L203.7,453.1L203.8,450.7L204.1,451.8L205.5,450.7L204.5,448.0L205.1,449.2L206.6,448.6L205.3,448.3L206.1,446.2L204.5,444.3L206.4,442.7L205.0,435.6L206.6,434.9L202.7,433.4L202.2,430.6L203.5,430.2Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-27" d="M205.2,447.1L204.4,446.5L205.7,446.4L205.2,447.1Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-27" d="M205.3,450.1L204.6,450.8L205.3,450.1Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-27" d="M199.0,454.2L200.1,454.5L198.9,455.5L199.0,454.2Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M187.4,405.7L187.0,408.5L189.3,411.5L192.8,410.4L193.1,411.7L193.2,415.7L189.6,415.7L189.3,419.6L193.8,422.5L196.7,421.6L197.6,425.1L200.4,424.9L200.7,426.2L204.1,426.8L204.4,429.0L202.2,430.6L202.7,433.4L206.6,435.0L205.0,435.6L206.4,442.7L204.2,444.8L202.0,443.0L193.6,447.0L180.7,440.5L174.9,441.8L174.6,439.7L172.8,442.9L171.2,442.0L170.0,443.1L169.8,439.9L168.1,438.9L169.1,435.7L167.9,434.5L168.3,431.1L171.4,426.2L172.8,426.1L172.0,423.1L176.2,420.9L176.1,417.8L171.5,407.4L176.9,405.2L179.6,406.4L184.1,405.0L187.4,405.7Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M199.8,444.9L200.9,444.1L199.8,444.9Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M177.0,445.6L175.9,444.9L177.0,445.6Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M198.6,446.0L198.7,444.7L198.6,446.0Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M178.0,445.9L178.0,444.9L178.0,445.9Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M174.7,446.4L175.5,445.2L174.7,446.4Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M176.2,446.6L176.2,445.6L176.2,446.6Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M198.5,446.9L199.2,446.3L198.5,446.9Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M184.9,454.9L191.7,447.6L192.5,448.9L188.3,455.3L190.1,461.3L183.0,464.4L182.8,461.8L180.7,462.3L180.6,460.2L183.0,458.8L184.9,454.9Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M190.3,460.9L189.9,460.1L190.3,460.9Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-28" d="M185.7,465.7L186.1,464.9L185.7,465.7Z" fill="#c3d8c6"/>
+      <path class="jp-pref" data-pref="JP-29" d="M214.4,440.7L215.8,442.9L218.8,443.8L221.2,441.7L224.1,443.7L225.4,442.5L226.3,444.9L224.9,445.5L225.9,446.5L225.2,448.8L228.6,449.7L230.9,452.2L230.2,454.1L226.7,454.6L225.8,456.3L227.7,459.4L226.6,460.0L227.8,461.9L226.6,464.2L226.9,471.0L224.2,470.6L221.3,472.8L220.7,475.3L219.3,475.2L219.5,477.6L217.5,475.7L211.4,477.1L212.0,472.4L208.9,469.0L212.4,463.3L215.0,462.9L212.5,456.7L213.6,454.0L212.4,447.7L214.4,440.7Z" fill="#c3d8c6"/>
+    </svg>
+      </div>
+      <div class="split-body">
+        <h3 class="split-name" data-i18n="reg_kansai">Kansai</h3>
+        <p class="split-dest" data-i18n="reg_kansai_d">Osaka, Kyoto, Nara, Kobe.</p>
+        <span class="split-link" data-i18n="view_routes">View routes &rarr;</span>
+      </div>
+    </a>
+    <a class="split-card" href="routes.html#tokyo">
+      <img class="split-photo" src="images/tokyo.webp" alt="Tokyo — Senso-ji (Kaminarimon)">
+      <div class="split-map-area">
+    <svg class="split-svg" viewBox="294.3 339.9 90.9 102.1" role="img" aria-label="Tokyo (Kanto) map">
+      <path class="jp-pref" data-pref="JP-09" d="M350.2,345.9L355.8,347.7L357.9,351.0L359.4,351.0L359.6,361.4L360.7,363.5L358.4,364.6L359.7,371.3L357.3,376.1L350.5,376.9L348.5,380.0L346.6,379.5L345.7,382.4L341.1,383.9L340.0,381.3L334.3,381.1L331.3,377.3L334.9,368.7L330.0,366.9L330.7,361.1L332.4,358.8L330.6,357.9L334.1,353.2L345.7,348.6L347.1,346.1L350.2,345.9Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-10" d="M308.1,375.5L303.2,375.9L300.3,374.6L301.2,368.2L304.3,365.9L303.9,364.4L310.7,361.4L312.7,362.2L313.8,359.3L317.2,358.7L317.0,356.7L318.8,356.4L318.4,352.8L321.0,352.5L322.6,349.6L327.2,354.8L332.0,355.6L330.6,357.9L332.4,358.8L330.7,361.1L329.9,366.7L334.9,368.7L331.0,376.6L334.3,381.1L339.3,381.1L340.8,383.5L334.1,384.4L330.9,381.9L329.8,382.8L323.6,380.7L320.8,386.8L318.1,387.0L310.3,392.6L307.7,390.9L308.1,387.2L306.0,385.3L307.9,385.0L306.7,380.9L308.4,379.9L308.1,375.5Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-08" d="M369.6,354.5L377.2,358.7L370.9,372.5L371.4,376.7L369.3,381.8L373.8,394.5L372.6,394.9L373.0,396.1L374.0,395.0L378.4,402.4L367.7,393.7L367.5,395.8L366.0,395.0L361.5,397.4L356.1,398.2L349.5,394.4L344.6,387.8L342.8,388.5L341.5,385.1L341.5,383.8L345.7,382.4L346.6,379.5L348.5,380.0L350.5,376.9L357.5,375.8L359.7,371.3L358.4,364.6L360.7,363.5L359.5,354.9L360.9,354.8L366.2,360.3L370.3,357.1L369.6,354.5Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-12" d="M344.3,388.4L349.5,394.4L356.3,398.3L366.0,395.0L367.5,395.8L367.7,393.7L379.2,403.3L379.0,404.3L372.3,404.5L368.2,407.9L364.5,413.5L363.7,424.5L361.4,426.6L355.3,427.4L347.8,436.0L343.5,433.3L346.9,431.9L345.4,430.4L346.4,428.5L345.6,424.9L347.2,422.6L346.3,420.2L344.4,419.4L346.3,418.7L346.5,417.0L348.1,417.7L348.4,414.7L352.1,413.3L353.4,410.3L355.5,409.3L351.0,405.8L350.9,404.3L347.3,407.0L348.8,404.1L347.6,401.4L348.2,397.4L344.3,388.4Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M317.7,397.8L320.2,396.1L329.1,398.6L332.0,401.5L336.8,399.7L335.9,401.4L337.0,401.9L345.7,399.4L348.0,400.7L348.8,404.1L347.3,406.5L345.0,407.1L343.8,405.9L343.2,408.4L344.7,410.9L341.9,410.5L337.4,406.7L336.2,406.3L335.3,407.8L334.2,407.0L335.7,409.0L334.6,408.9L334.4,411.9L332.2,408.6L327.1,407.7L320.3,403.2L317.7,397.8Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M344.0,406.9L344.6,407.9L344.0,406.9Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M343.4,408.4L343.7,407.3L344.6,408.8L343.4,408.4Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M344.7,408.2L345.6,407.7L344.7,408.2Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M333.5,444.9L330.9,443.9L331.0,440.0L333.3,441.2L333.5,444.9Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M328.2,451.6L328.4,450.6L328.2,451.6Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M328.2,458.8L327.2,457.5L328.4,454.8L328.2,458.8Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M323.6,464.6L324.0,462.3L325.1,463.8L323.6,464.6Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M335.5,470.2L335.2,467.3L336.7,467.1L337.4,469.3L335.5,470.2Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M339.3,477.9L337.9,477.5L338.6,476.0L339.3,477.9Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M346.0,510.2L343.3,505.8L346.5,507.3L346.0,510.2Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M341.8,507.4L341.1,506.6L341.8,507.4Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M344.0,534.3L343.7,533.1L344.0,534.3Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-13" d="M360.9,613.1L361.1,612.2L360.9,613.1Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-11" d="M323.6,380.7L329.8,382.8L330.9,381.9L334.1,384.4L341.4,383.9L342.8,388.5L344.3,388.4L347.8,396.1L348.0,400.7L344.0,399.3L343.0,400.8L340.4,400.0L337.0,401.9L335.9,401.4L336.8,399.7L332.0,401.5L329.1,398.6L320.2,396.1L316.0,398.4L311.0,395.8L310.3,392.6L311.6,390.6L320.8,386.8L323.6,380.7Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-14" d="M323.6,405.1L327.5,407.9L332.2,408.6L334.4,411.9L334.6,408.9L335.7,409.0L333.8,407.5L335.3,407.8L336.2,406.3L340.7,408.4L341.9,410.5L344.7,410.9L339.6,413.4L341.5,414.4L339.3,416.2L340.4,417.1L339.7,420.2L343.3,421.9L340.4,424.6L341.1,426.4L339.0,426.4L339.5,423.4L337.6,420.3L333.4,419.2L327.3,420.3L324.2,422.4L324.6,426.4L320.4,426.0L318.7,422.6L319.5,416.0L316.8,415.6L323.1,410.5L323.6,405.1Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-14" d="M343.3,412.6L344.3,411.8L343.3,412.6Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-14" d="M342.3,412.6L343.2,412.9L342.3,412.6Z" fill="#dce7db"/>
+      <path class="jp-pref" data-pref="JP-14" d="M341.7,414.0L340.9,413.4L341.7,414.0Z" fill="#dce7db"/>
+    </svg>
+      </div>
+      <div class="split-body">
+        <h3 class="split-name" data-i18n="reg_tokyo">Tokyo</h3>
+        <p class="split-dest" data-i18n="reg_tokyo_d">Tokyo, Yokohama, Nikko, Hakone.</p>
+        <span class="split-link" data-i18n="view_routes">View routes &rarr;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+
+<section style="padding-top:0">
+  <div class="sec-head">
+    <div class="kicker" data-i18n="kicker_services">SERVICES</div>
+    <h2 data-i18n="svc_h">What we do</h2>
+  </div>
+  <div class="svc-strip">
+    <div><h3><a href="routes.html" data-i18n="cat_charter">Charter Day Trips</a></h3><p data-i18n="cat_charter_d">A private car and driver for the day — go where you want, at your pace.</p></div>
+    <div><h3><a href="routes.html" data-i18n="cat_airport">Airport Transfers</a></h3><p data-i18n="cat_airport_d">Door-to-door airport pickup and drop-off. No trains, no luggage drag.</p></div>
+    <div><h3><a href="routes.html" data-i18n="cat_multi">Multi-Day Tours</a></h3><p data-i18n="cat_multi_d">Multi-day journeys with stays along the way — built around you.</p></div>
+    <div><h3><a href="routes.html" data-i18n="cat_companion">Companion Service</a></h3><p data-i18n="cat_companion_d">A local companion to walk with you — guiding, translating, photos.</p></div>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>OK TRAVEL INTERNATIONAL</h4>
+      <p data-i18n="foot1">Kansai private car charter &amp; custom tours.<br>Osaka, Japan</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot2h">Company</h4>
+      <p data-i18n="foot2">Company name, address and travel registration number to be added once confirmed.</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot3h">Contact</h4>
+      <p data-i18n="foot3">Enquiries via the form on the Contact page.<br>We reply within 24 hours.</p>
+    </div>
+  </div>
+  <p class="copy" data-i18n="copy">© 2026 OK Travel International. All rights reserved.</p>
+</footer>
+<script src="i18n.js"></script>
+</body>
+</html>

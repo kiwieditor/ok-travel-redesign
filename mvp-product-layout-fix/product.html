@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<title>Product — OK Travel International</title>
+</head>
+<body data-title="title_product">
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html">OK TRAVEL<small>INTERNATIONAL · JAPAN</small></a>
+    <nav class="main">
+      <a href="routes.html" class="active" data-i18n="nav_routes">Routes</a>
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="contact.html" data-i18n="nav_contact">Enquire</a>
+    </nav>
+  </div>
+</header>
+
+<!-- language + currency side rail: fixed to the right edge, vertically
+     centred, follows the page as it scrolls. Click a button to open
+     its flyout menu; the menu is a light card, same style as the site. -->
+<aside class="side-switch" id="sideSwitch" aria-label="Language and currency">
+  <div class="side-item" id="sideLangItem">
+    <button type="button" class="side-btn" id="sideLangBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+      <svg class="side-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span class="side-code" id="sideLangLabel">EN</span>
+    </button>
+    <ul class="side-menu" id="sideLangMenu" role="listbox" aria-label="Language"></ul>
+  </div>
+  <div class="side-sep"></div>
+  <div class="side-item" id="sideCurItem">
+    <button type="button" class="side-btn" id="sideCurBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Currency">
+      <span class="side-sym" id="sideCurSym">$</span>
+      <span class="side-code" id="sideCurLabel">USD</span>
+    </button>
+    <ul class="side-menu" id="sideCurMenu" role="listbox" aria-label="Currency"></ul>
+  </div>
+</aside>
+
+<main class="wrap">
+  <p class="pd-back"><a href="routes.html" data-i18n="pd_back">&larr; Back to routes</a></p>
+  <div class="pd-layout">
+    <div class="pd-main">
+      <div class="pd-head">
+        <h1 id="pdName">Kansai Day Charter</h1>
+        <div class="pd-meta">
+          <span><span data-i18n="pd_duration">Duration</span>: TBD</span>
+          <span><span data-i18n="pd_group">Group size</span>: TBD</span>
+        </div>
+      </div>
+      <section class="pd-gallery" aria-label="Photos">
+        <div class="ph pd-gallery-main"><span data-i18n="pd_ph_main">Main photo &mdash; placeholder</span></div>
+        <div class="pd-thumbs">
+          <div class="ph"><span data-i18n="pd_ph_thumb">Photo &mdash; placeholder</span></div>
+          <div class="ph"><span data-i18n="pd_ph_thumb">Photo &mdash; placeholder</span></div>
+          <div class="ph"><span data-i18n="pd_ph_thumb">Photo &mdash; placeholder</span></div>
+        </div>
+      </section>
+      <section>
+        <h2 data-i18n="pd_intro_h">Introduction</h2>
+        <div class="pd-intro" id="pdIntroBox">A full-day private charter across Kansai, with your own car and driver. Priced by vehicle type — includes a full day of charter service.</div>
+      </section>
+      <section>
+        <h2 data-i18n="pd_itin_h">Itinerary</h2>
+        <ul class="itin">
+          <li><time>09:00</time><span data-i18n="pd_stop_tbd">Details to be added</span></li>
+          <li><time>11:00</time><span data-i18n="pd_stop_tbd">Details to be added</span></li>
+          <li><time>14:00</time><span data-i18n="pd_stop_tbd">Details to be added</span></li>
+          <li><time>17:00</time><span data-i18n="pd_stop_tbd">Details to be added</span></li>
+        </ul>
+        <div class="tbd"><span data-i18n="pd_itin_tbd">Itinerary to be added once the product details arrive.</span></div>
+      </section>
+    </div>
+    <aside class="pd-book">
+      <h3 data-i18n="pd_book_h">Book this trip</h3>
+      <div class="pd-price" id="pdPrice" data-price-usd="400">From $400</div>
+      <p class="pd-note" data-i18n="pd_per_vehicle">Per vehicle, not per person</p>
+      <div class="pd-tiers" id="pdTiersWrap">
+        <h4 data-i18n="pd_tiers_h">Price by vehicle</h4>
+        <ul class="pd-tier-list" id="pdTiers"><li><span>5-seater</span><span data-price-usd-plain="400">$400</span></li><li><span>7-seater</span><span data-price-usd-plain="480">$480</span></li><li><span>9-seater</span><span data-price-usd-plain="520">$520</span></li></ul>
+      </div>
+      <a class="btn" id="pdEnquire" href="contact.html?cat=charter" data-i18n="bookBtn">Book &rarr;</a>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>OK TRAVEL INTERNATIONAL</h4>
+      <p data-i18n="foot1">Kansai private car charter &amp; custom tours.<br>Osaka, Japan</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot2h">Company</h4>
+      <p data-i18n="foot2">Company name, address and travel registration number to be added once confirmed.</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot3h">Contact</h4>
+      <p data-i18n="foot3">Enquiries via the form on the Contact page.<br>We reply within 24 hours.</p>
+    </div>
+  </div>
+  <p class="copy" data-i18n="copy">© 2026 OK Travel International. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+<script src="i18n.js"></script>
+</body>
+</html>

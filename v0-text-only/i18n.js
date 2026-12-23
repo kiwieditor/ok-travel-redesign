@@ -1,0 +1,350 @@
+/* OK Travel — rebuild templates i18n + site JS.
+   EN default, ZH via header toggle, persisted.
+   NOTE: product content is intentionally blank in this batch.
+   No route names, prices or details are invented here — every card
+   is a placeholder until real product content is supplied. */
+const CATS = [
+  { id: 'charter' },
+  { id: 'airport' },
+  { id: 'point' },
+  { id: 'multi' },
+  { id: 'companion' },
+  { id: 'special' }
+];
+/* Japan's 8 standard regions — primary browse structure.
+   Images are placeholders; region cards link to routes.html#<slug>. */
+const REGIONS = [
+  { id: 'hokkaido' },
+  { id: 'tohoku' },
+  { id: 'kanto' },
+  { id: 'chubu' },
+  { id: 'kansai' },
+  { id: 'chugoku' },
+  { id: 'shikoku' },
+  { id: 'kyushu' }
+];
+
+const I18N = {
+  en: {
+    nav_routes: 'Routes', nav_about: 'About', nav_contact: 'Enquire',
+    hero_h: 'Japan, at your own pace.',
+    hero_p: 'Private car charter with a local driver across Japan, from Hokkaido to Okinawa. No rushing, no crowds — your day, your route.',
+    hero_cta1: 'View routes', hero_cta2: 'Plan my trip',
+    hero_note: 'This site is a showcase and enquiry page — no direct payment. Book on Viator or Klook, or enquire here and we reply within 24 hours.',
+    home_intro_h: 'A private car, a local driver, and a day that bends to you.',
+    home_intro_p: 'We are a small Kansai team with our own vehicles and drivers. No shared rides, no fixed group timetable — tell us where you want to go, and we build the day around you.',
+    trust_h: 'Get to know us first',
+    trust_p: 'Vehicles, drivers and registration, up front. Real photos and registration details are being prepared.',
+    svc_h: 'What we do',
+    cat_charter: 'Charter Day Trips', cat_charter_d: 'A private car and driver for the day — go where you want, at your pace.',
+    cat_airport: 'Airport Transfers', cat_airport_d: 'Door-to-door airport pickup and drop-off. No trains, no luggage drag.',
+    cat_point: 'Point-to-Point Transfers', cat_point_d: 'Fixed-route transfers between cities, hotels and sights.',
+    cat_multi: 'Multi-Day Tours', cat_multi_d: 'Multi-day journeys with stays along the way — built around you.',
+    cat_companion: 'Companion Service', cat_companion_d: 'A local companion to walk with you — guiding, translating, photos.',
+    cat_special: 'Special Offers', cat_special_d: 'Limited-time offers — when they are gone, they are gone.',
+    reg_h: 'Explore Japan by region',
+    reg_p: 'Routes are organised by region. Pick a region to see its routes — details and prices are being prepared.',
+    reg_hokkaido: 'Hokkaido', reg_hokkaido_d: 'Sapporo, Otaru, Furano, Hakodate.',
+    reg_tohoku: 'Tohoku', reg_tohoku_d: 'Sendai, Aomori, Yamagata, Akita.',
+    reg_kanto: 'Kanto', reg_kanto_d: 'Tokyo, Yokohama, Nikko, Hakone.',
+    reg_chubu: 'Chubu', reg_chubu_d: 'Nagoya, Takayama, Kanazawa, Mt. Fuji.',
+    reg_kansai: 'Kansai', reg_kansai_d: 'Osaka, Kyoto, Nara, Kobe.',
+    reg_chugoku: 'Chugoku', reg_chugoku_d: 'Hiroshima, Okayama, Tottori, Matsue.',
+    reg_shikoku: 'Shikoku', reg_shikoku_d: 'Takamatsu, Matsuyama, Tokushima, Kochi.',
+    reg_kyushu: 'Kyushu & Okinawa', reg_kyushu_d: 'Fukuoka, Nagasaki, Kumamoto, Okinawa.',
+    trust_list_h: 'What we offer',
+    t1b: 'Licensed operator', t1s: 'Green-plate vehicles',
+    t2b: 'Real photos', t2s: 'Our own cars & drivers',
+    t3b: 'Travel registration', t3s: 'Registration no. — to be added',
+    t4b: 'English support', t4s: 'Reply within 24 hours',
+    t5b: 'Private group only', t5s: 'Your group only — no shared rides',
+    ph1s: 'Toyota Alphard — our main charter vehicle (photo to be replaced with real photos).',
+    ph2s: 'Your driver — professional, local, English-speaking (photo to be replaced with real photos).',
+    routes_h: 'Routes',
+    routes_p: 'Private car, driver included. Prices are per vehicle, not per person. Routes are organised by region — pick a region below.',
+    filter_all: 'All',
+    card_tbd: 'Route details TBD',
+    card_duration: 'Duration: TBD',
+    price_tbd: 'Price to be confirmed',
+    routes_note: 'Routes are being prepared — details and prices to be confirmed.',
+    bookBtn: 'Book →',
+    view_routes: 'View routes →',
+    view_all_regions: 'View all 8 regions →',
+    dest_h: 'Destinations',
+    dest_p: 'The places our drivers know best.',
+    guides_teaser_h: 'From our guides',
+    guides_teaser_p: 'Practical notes from the people who drive these roads every day.',
+    guides_more: 'Read all guides →',
+    readGuide: 'Read the guide →',
+    kicker_dests: 'DESTINATIONS', kicker_guides: 'GUIDES',
+    about_h: 'About OK Travel',
+    about_p: 'A small Kansai charter team. Our cars, our drivers, our name on the booking.',
+    about_intro_h: 'Who we are',
+    about_intro_p: 'Company introduction to be provided by the owner.',
+    team_h: 'Our team',
+    team_p: 'Team information to be provided by the owner.',
+    team_ph: 'Team member — TBD',
+    team_ph_s: 'Name and role to be added.',
+    vehicles_h: 'Our vehicles & drivers',
+    vehicles_p: 'Vehicle details and real photos to be provided by the owner.',
+    company_h: 'Company information',
+    company_p: 'Legal name, address and travel registration number to be provided by the owner.',
+    how_h: 'How it works',
+    s1h: 'Enquire', s1p: 'Tell us the date, the people, and where you want to go.',
+    s2h: 'We plan', s2p: 'Within 24 hours you get a route and a price. Change it until it fits.',
+    s3h: 'Confirm', s3p: 'Confirm the route and vehicle. Your car and driver are locked in.',
+    s4h: 'Travel', s4p: 'Your driver meets you at the hotel. The day runs on your schedule.',
+    rev_h: 'What our guests say',
+    rev_p: 'Real guest reviews are being collected. Only genuine reviews will appear here — nothing invented.',
+    faq_h: 'Common questions',
+    faq1h: 'Is the price per person or per vehicle?', faq1p: 'Per vehicle. One price covers everyone in your group up to the seat count. Vehicles come in 5, 7 and 10 seats — a bigger car is better value for a bigger group.',
+    faq2h: 'Can we change the plan on the day?', faq2p: 'Yes. Change it before the trip, or tell the driver on the day — as long as time allows. A change to another city may cost extra, and we will tell you first.',
+    faq3h: 'How does overtime work?', faq3p: 'Standard service is 10 hours. Overtime is ¥5,000 per hour (under 10 seats). Late night 22:00–6:00 adds ¥2,000.',
+    faq4h: 'How do we pay? What is the cancellation policy?', faq4p: 'This site is a showcase and enquiry page — no direct payment. Book on Viator or Klook, or enquire here and we reply within 24 hours. Free cancellation up to 2 days before departure; inside 2 days the confirmation terms apply.',
+    contact_h: 'Enquire about your trip',
+    contact_p: 'Tell us your plan. We reply within 24 hours with a route and a price.',
+    contact_info_h: 'Contact',
+    info_addr_h: 'Address', info_addr_p: 'To be confirmed.',
+    info_mail_h: 'Email', info_mail_p: 'To be confirmed.',
+    info_tel_h: 'Phone', info_tel_p: 'To be confirmed.',
+    map_ph: 'Map to be added once the address is confirmed.',
+    contact_note_h: 'Enquire about your trip',
+    contact_note_p: 'Tell us your plan here, or book on Viator or Klook. We reply within 24 hours with a route and a price.',
+    f_name: 'Name', f_contact: 'Contact (WhatsApp / LINE / WeChat)', f_date: 'Date', f_pax: 'Passengers',
+    f_route: 'Category', f_vehicle: 'Vehicle', f_msg: 'Message',
+    v_sedan: 'Sedan — up to 3 guests', v_alphard: 'Alphard — up to 6 guests', v_hiace: 'Hiace — up to 9 guests',
+    f_submit: 'Send enquiry',
+    confirmTitle: 'Thank you!',
+    confirmEnq: 'We received your enquiry and will reply within 24 hours.',
+    foot1: 'Kansai private car charter & custom tours.<br>Osaka, Japan',
+    foot2h: 'Company', foot2: 'Company name, address and travel registration number to be added once confirmed.',
+    foot3h: 'Contact', foot3: 'Enquiries via the form on the Contact page.<br>We reply within 24 hours.',
+    copy: '© 2026 OK Travel International. All rights reserved.',
+    hero_kicker: 'JAPAN · PRIVATE CHARTER',
+    kicker_routes: 'ROUTES', kicker_services: 'SERVICES',
+    kicker_region: 'REGION', kicker_regions: 'REGIONS',
+    kicker_how: 'HOW IT WORKS', kicker_rev: 'REVIEWS', kicker_faq: 'FAQ',
+    kicker_about: 'ABOUT', kicker_team: 'TEAM', kicker_vehicles: 'VEHICLES',
+    kicker_company: 'COMPANY', kicker_contact: 'CONTACT',
+    title_home: 'Home — OK Travel International',
+    title_routes: 'Routes — OK Travel International',
+    title_about: 'About — OK Travel International',
+    title_contact: 'Enquire — OK Travel International'
+  },
+  zh: {
+    nav_routes: '路线', nav_about: '关于我们', nav_contact: '询价',
+    hero_h: '日本，按自己的节奏走。',
+    hero_p: '本地司机私人包车，覆盖全日本，从北海道到冲绳。不赶路、不挤人——这一天按你的路线走。',
+    hero_cta1: '查看路线', hero_cta2: '定制我的行程',
+    hero_note: '本站为展示与询价页面，不直接收款。您可以在 Viator 或 Klook 等可信平台预订，也可以在本站直接询价，我们 24 小时内回复报价。',
+    home_intro_h: '一辆车，一位本地司机，一天按你的节奏走。',
+    home_intro_p: '我们是关西本地的小团队，自己的车、自己的司机。不拼车、没有固定团的时间表——告诉我们你想去哪，这一天按你来安排。',
+    trust_h: '先认识我们，再决定行程',
+    trust_p: '车、司机、资质，先摆出来。真实照片与注册信息正在整理中。',
+    svc_h: '我们的服务',
+    cat_charter: '包车一日游', cat_charter_d: '私人包车一日游，司机全程陪同，想去哪就去哪。',
+    cat_airport: '机场接送', cat_airport_d: '机场接送机，专车直达酒店，不用拖着行李挤电车。',
+    cat_point: '点对点接送', cat_point_d: '城市之间、酒店与景点之间的固定路线接送。',
+    cat_multi: '多日游', cat_multi_d: '多日深度行程，含住宿安排，按你的节奏定制。',
+    cat_companion: '陪玩服务', cat_companion_d: '本地陪玩向导，陪同游览、翻译、拍照。',
+    cat_special: '特惠', cat_special_d: '限时特惠，名额有限，先到先得。',
+    reg_h: '按地区探索日本',
+    reg_p: '路线按地区整理。选择一个地区查看它的路线——详情与价格正在整理中。',
+    reg_hokkaido: '北海道', reg_hokkaido_d: '札幌、小樽、富良野、函馆。',
+    reg_tohoku: '东北', reg_tohoku_d: '仙台、青森、山形、秋田。',
+    reg_kanto: '关东', reg_kanto_d: '东京、横滨、日光、箱根。',
+    reg_chubu: '中部', reg_chubu_d: '名古屋、高山、金泽、富士山。',
+    reg_kansai: '关西', reg_kansai_d: '大阪、京都、奈良、神户。',
+    reg_chugoku: '中国地区（日本）', reg_chugoku_d: '广岛、冈山、鸟取、松江。',
+    reg_shikoku: '四国', reg_shikoku_d: '高松、松山、德岛、高知。',
+    reg_kyushu: '九州·冲绳', reg_kyushu_d: '福冈、长崎、熊本、冲绳。',
+    trust_list_h: '我们可以提供的',
+    t1b: '正规运营', t1s: '绿牌车辆',
+    t2b: '真实照片', t2s: '自己的车和司机',
+    t3b: '旅行业登记', t3s: '登记号待补充',
+    t4b: '英文客服', t4s: '24小时内回复',
+    t5b: '一车一团，不拼车', t5s: '只服务您的同行人，不拼车',
+    ph1s: '埃尔法——主力包车车型（图片待更换为真实照片）。',
+    ph2s: '司机——专业、本地、会英文（图片待更换为真实照片）。',
+    routes_h: '路线',
+    routes_p: '私人包车，含司机。价格按车算，不按人算。路线按地区整理——请在下面选择地区。',
+    filter_all: '全部',
+    card_tbd: '产品内容待填',
+    card_duration: '时长：待填',
+    price_tbd: '价格待确认',
+    routes_note: '路线正在整理中，详情与价格待确认。',
+    bookBtn: '预订 →',
+    view_routes: '查看路线 →',
+    view_all_regions: '查看全部 8 个地区 →',
+    dest_h: '目的地',
+    dest_p: '司机最熟悉的地方。',
+    guides_teaser_h: '旅行攻略',
+    guides_teaser_p: '每天开这些路的司机写的实用笔记。',
+    guides_more: '阅读全部攻略 →',
+    readGuide: '阅读攻略 →',
+    kicker_dests: '目的地', kicker_guides: '攻略',
+    about_h: '关于 OK Travel',
+    about_p: '关西本地的小包车团队。自己的车、自己的司机、自己的名字接单。',
+    about_intro_h: '我们是谁',
+    about_intro_p: '公司介绍待老板提供。',
+    team_h: '我们的团队',
+    team_p: '团队信息待老板提供。',
+    team_ph: '团队成员——待补充',
+    team_ph_s: '姓名与职位待补充。',
+    vehicles_h: '我们的车辆与司机',
+    vehicles_p: '车辆详情与真实照片待老板提供。',
+    company_h: '公司信息',
+    company_p: '法人名、地址、旅行业登记号待老板提供。',
+    how_h: '服务流程',
+    s1h: '询价', s1p: '告诉我们日期、人数、想去的地方。',
+    s2h: '定制', s2p: '24 小时内给你行程和报价，不满意再改。',
+    s3h: '确认', s3p: '确认行程和车型，锁定车辆与司机。',
+    s4h: '出行', s4p: '当天司机到酒店接你，按行程走，玩完送回。',
+    rev_h: '客人的话',
+    rev_p: '真实客人评价正在收集中。此处只展示真实评价，不使用虚构内容。',
+    faq_h: '常见问题',
+    faq1h: '包车价格是按人算还是按车算？', faq1p: '按车算。一车一价，人数在座位数以内价格不变。车型分 5 座、7 座、10 座，人数多选大车更划算。',
+    faq2h: '可以临时改行程吗？', faq2p: '可以。出发前随时可以改，行程当天跟司机说也行，只要时间允许。跨城改动可能涉及额外费用，会提前告诉你。',
+    faq3h: '超时怎么收费？', faq3p: '标准服务 10 小时，超时 ¥5,000 / 小时（10 座以下）。深夜 22:00–6:00 另加 ¥2,000。',
+    faq4h: '怎么付款？取消政策是什么？', faq4p: '可以在 Viator 或 Klook 预订，也可以在本站直接询价，我们 24 小时内回复路线和报价。取消政策按预订平台的约定。',
+    contact_h: '咨询你的行程',
+    contact_p: '告诉我们你的计划，24小时内回复路线和价格。',
+    contact_info_h: '联系方式',
+    info_addr_h: '地址', info_addr_p: '待确认。',
+    info_mail_h: '邮箱', info_mail_p: '待确认。',
+    info_tel_h: '电话', info_tel_p: '待确认。',
+    map_ph: '地址确认后补充地图。',
+    contact_note_h: '咨询你的行程',
+    contact_note_p: '可以在这里告诉我们你的计划，也可以在 Viator 或 Klook 预订。我们 24 小时内回复路线和报价。',
+    f_name: '姓名', f_contact: '联系方式（WhatsApp / LINE / 微信）', f_date: '日期', f_pax: '人数',
+    f_route: '分类', f_vehicle: '车型', f_msg: '留言',
+    v_sedan: '轿车 — 最多 3 人', v_alphard: '埃尔法 — 最多 6 人', v_hiace: '海狮 — 最多 9 人',
+    f_submit: '发送咨询',
+    confirmTitle: '谢谢！',
+    confirmEnq: '已收到你的咨询，24小时内回复。',
+    foot1: '关西私人包车与定制行程<br>日本大阪',
+    foot2h: '公司信息', foot2: '公司名、地址、旅行业登记号，确认后补充。',
+    foot3h: '联系我们', foot3: '请通过询价页的表单咨询<br>24小时内回复。',
+    copy: '© 2026 OK Travel International 版权所有。',
+    hero_kicker: '日本 · 私人包车',
+    kicker_routes: '路线', kicker_services: '服务',
+    kicker_region: '地区', kicker_regions: '地区',
+    kicker_how: '服务流程', kicker_rev: '客人评价', kicker_faq: '常见问题',
+    kicker_about: '关于我们', kicker_team: '团队', kicker_vehicles: '车辆与司机',
+    kicker_company: '公司信息', kicker_contact: '联系方式',
+    title_home: '首页 — OK Travel International',
+    title_routes: '路线 — OK Travel International',
+    title_about: '关于我们 — OK Travel International',
+    title_contact: '询价 — OK Travel International'
+  }
+};
+
+let lang = 'en';
+try { lang = localStorage.getItem('okt_lang') || 'en'; } catch (e) { lang = 'en'; }
+if (lang !== 'zh') lang = 'en';
+function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+
+function setLang(l) {
+  lang = (l === 'zh') ? 'zh' : 'en';
+  try { localStorage.setItem('okt_lang', lang); } catch (e) {}
+  document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
+  applyLang();
+}
+function toggleLang() { setLang(lang === 'zh' ? 'en' : 'zh'); }
+
+function applyLang() {
+  document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (I18N[lang] && I18N[lang][k]) el.innerHTML = I18N[lang][k];
+  });
+  document.querySelectorAll('[data-alt-en]').forEach(el => {
+    el.alt = lang === 'zh' ? (el.getAttribute('data-alt-zh') || el.getAttribute('data-alt-en')) : el.getAttribute('data-alt-en');
+  });
+  const tk = document.body && document.body.getAttribute('data-title');
+  if (tk && I18N[lang] && I18N[lang][tk]) document.title = I18N[lang][tk];
+  const btn = document.querySelector('.langbtn');
+  if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  if (typeof renderRouteSelect === 'function') renderRouteSelect();
+  if (typeof renderRegionCards === 'function') renderRegionCards();
+  if (typeof renderDestStrip === 'function') renderDestStrip();
+  if (typeof renderGuideTeasers === 'function') renderGuideTeasers();
+}
+
+
+/* destinations strip (home) — reconstructed from the Dec 13 demo route data,
+   prices removed: the templates never showed invented prices. */
+const DESTS = [
+  { id: 'kyoto', en: 'Kyoto', zh: '京都', enD: 'Kiyomizu-dera, Fushimi Inari, Arashiyama.', zhD: '清水寺、伏见稻荷、岚山。' },
+  { id: 'osaka', en: 'Osaka', zh: '大阪', enD: 'Castle, Dotonbori, Kuromon Market.', zhD: '大阪城、道顿堀、黑门市场。' },
+  { id: 'nara', en: 'Nara', zh: '奈良', enD: 'Deer Park, Todai-ji, and a slow old town.', zhD: '奈良公园、东大寺，慢慢走的老城。' },
+  { id: 'amanohashidate', en: 'Amanohashidate', zh: '天桥立', enD: 'The sandbar from above, then the boat houses of Ine.', zhD: '天桥立沙洲，再去伊根舟屋。' }
+];
+function renderDestStrip() {
+  const el = document.getElementById('destStrip');
+  if (!el) return;
+  el.innerHTML = DESTS.map(d => '<div class="dest"><div class="img-ph">图片待定 · Image TBD</div>'
+    + '<h3>' + (lang === 'zh' ? d.zh : d.en) + '</h3><p>' + (lang === 'zh' ? d.zhD : d.enD) + '</p></div>').join('');
+}
+function renderRegionCards() {
+  const el = document.getElementById('regionCards');
+  if (!el) return;
+  el.innerHTML = REGIONS.map(r => '<div class="card"><div class="img-ph">图片待定 · Image TBD</div>'
+    + '<h3>' + t('reg_' + r.id) + '</h3><p>' + t('reg_' + r.id + '_d') + '</p>'
+    + '<a class="textlink" href="routes.html#' + r.id + '">' + t('view_routes') + '</a></div>').join('');
+}
+function renderGuideTeasers() {
+  const el = document.getElementById('guideTeasers');
+  if (!el) return;
+  const items = [
+    { en: 'Kyoto in one day: the route that actually works', zh: '京都一日怎么走才不累', enD: 'Fushimi Inari before 8am, Kiyomizu at midday, Arashiyama last — south, east, then west, for a reason.', zhD: '早上8点前伏见稻荷，中午清水寺，最后岚山——按南、东、西的顺序走，是有原因的。' },
+    { en: 'Nara with kids: a half-day that works', zh: '带孩子去奈良，半天就够了', enD: 'Feed the deer, see the Great Buddha, and be back in Osaka for dinner. What to skip, and why.', zhD: '喂鹿、看大佛，晚上回大阪吃饭。哪些可以跳过，为什么。' },
+    { en: 'Is Amanohashidate worth the trip?', zh: '天桥立值得去吗？', enD: 'An honest answer: who it suits, how long it really takes, and the Ine boat houses most people miss.', zhD: '实话实说：适合谁、路上到底要多久，以及大多数人错过的伊根舟屋。' },
+    { en: 'Osaka as your base: the smoothest 3 days', zh: '以大阪为基地，怎么安排最顺', enD: 'One direction a day, no backtracking, and why Namba beats Umeda for an early start.', zhD: '每天只排一个方向，不走回头路；早上出发为什么住难波比梅田顺。' }
+  ];
+  el.innerHTML = items.map(g => '<div class="guide-teaser"><h3>' + (lang === 'zh' ? g.zh : g.en) + '</h3><p>' + (lang === 'zh' ? g.zhD : g.enD) + '</p><a class="textlink" href="#">' + t('readGuide') + '</a></div>').join('');
+}
+
+/* enquiry form: category select + thank-you only (no price math) */
+function renderRouteSelect() {
+  const sel = document.getElementById('fRoute');
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = CATS.map(c => '<option value="' + c.id + '">' + t('cat_' + c.id) + '</option>').join('');
+  const q = new URLSearchParams(location.search).get('cat');
+  if (q && CATS.some(c => c.id === q)) sel.value = q;
+  else if (cur && CATS.some(c => c.id === cur)) sel.value = cur;
+}
+function submitForm(e) {
+  e.preventDefault();
+  const name = document.getElementById('fName').value.trim();
+  const box = document.getElementById('form-result');
+  box.style.display = 'block';
+  box.innerHTML = '<b>' + t('confirmTitle') + '</b> ' + t('confirmEnq') + (name ? '<br>' + name : '');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return false;
+}
+
+/* hero slideshow: 3 slides, each with its own text + background.
+   JS-driven (6s auto-advance, clickable dots) so text and image
+   always change together. Slides 2/3 are placeholders until the
+   owner supplies their content. */
+(function () {
+  const slides = document.querySelectorAll('.hero-slide');
+  const bgs = document.querySelectorAll('.hero-bg img');
+  const d = document.getElementById('heroDots');
+  if (!slides.length || !bgs.length) return;
+  const bs = d ? d.querySelectorAll('button') : [];
+  let cur = 0, timer = null;
+  function show(n) {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((s, j) => s.classList.toggle('on', j === cur));
+    bgs.forEach((b, j) => b.classList.toggle('on', j === cur));
+    bs.forEach((b, j) => b.classList.toggle('on', j === cur));
+  }
+  function arm() { clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, 6000); }
+  bs.forEach((b, j) => b.addEventListener('click', function () { show(j); arm(); }));
+  show(0); arm();
+})();
+
+applyLang();
