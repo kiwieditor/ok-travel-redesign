@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<title>Airport Transfers — OK Travel International</title>
+</head>
+<body data-title="title_airport">
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html">OK TRAVEL<small>INTERNATIONAL · JAPAN</small></a>
+    <nav class="main">
+      <a href="routes.html" data-i18n="nav_routes">Routes</a>
+      <a href="airport.html" class="active" data-i18n="nav_airport">Airport Transfers</a>
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="contact.html" data-i18n="nav_contact">Enquire</a>
+    </nav>
+  </div>
+</header>
+
+<!-- language + currency side rail: fixed to the right edge, vertically
+     centred, follows the page as it scrolls. Click a button to open
+     its flyout menu; the menu is a light card, same style as the site. -->
+<aside class="side-switch" id="sideSwitch" aria-label="Language and currency">
+  <div class="side-item" id="sideLangItem">
+    <button type="button" class="side-btn" id="sideLangBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+      <svg class="side-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span class="side-code" id="sideLangLabel">EN</span>
+    </button>
+    <ul class="side-menu" id="sideLangMenu" role="listbox" aria-label="Language"></ul>
+  </div>
+  <div class="side-sep"></div>
+  <div class="side-item" id="sideCurItem">
+    <button type="button" class="side-btn" id="sideCurBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Currency">
+      <span class="side-sym" id="sideCurSym">$</span>
+      <span class="side-code" id="sideCurLabel">USD</span>
+    </button>
+    <ul class="side-menu" id="sideCurMenu" role="listbox" aria-label="Currency"></ul>
+  </div>
+</aside>
+
+<main class="wrap">
+<div class="page-hero">
+  <div class="kicker">OK TRAVEL</div>
+  <h1 data-i18n="ap_h">Airport transfers, door to door.</h1>
+  <p data-i18n="ap_p">Pick your airport and destination. We show the route and the price — then you book.</p>
+</div>
+<div class="pd-layout">
+  <div class="pd-main">
+    <section>
+      <h2 data-i18n="ap_from_h">From</h2>
+      <div class="ap-airports">
+        <button type="button" class="ap-airport on" data-code="KIX" data-lat="34.4347" data-lon="135.2440"><span class="code">KIX</span><span class="nm">Kansai International</span></button>
+        <button type="button" class="ap-airport" data-code="ITM" data-lat="34.7855" data-lon="135.4382"><span class="code">ITM</span><span class="nm">Osaka Itami</span></button>
+        <button type="button" class="ap-airport" data-code="NRT" data-lat="35.7719" data-lon="140.3929"><span class="code">NRT</span><span class="nm">Tokyo Narita</span></button>
+        <button type="button" class="ap-airport" data-code="HND" data-lat="35.5494" data-lon="139.7798"><span class="code">HND</span><span class="nm">Tokyo Haneda</span></button>
+      </div>
+    </section>
+    <section>
+      <h2 data-i18n="ap_to_h">To</h2>
+      <div class="ap-search">
+        <input id="apTo" type="text" data-i18n-ph="ap_to_ph" placeholder="Search a hotel, station or address…" autocomplete="off">
+        <ul class="ap-results" id="apResults"></ul>
+      </div>
+      <div class="ap-chips">
+        <span class="ap-chips-label" data-i18n="ap_popular">Popular destinations</span>
+        <button type="button" class="ap-chip" data-name="Osaka city" data-zone="osaka" data-lat="34.6937" data-lon="135.5023">Osaka city</button>
+        <button type="button" class="ap-chip" data-name="Kyoto city" data-zone="kyoto" data-lat="35.0116" data-lon="135.7681">Kyoto city</button>
+        <button type="button" class="ap-chip" data-name="Universal Studios Japan (USJ)" data-zone="usj" data-lat="34.6654" data-lon="135.4323">Universal Studios Japan (USJ)</button>
+      </div>
+    </section>
+    <section>
+      <h2 data-i18n="ap_route_h">Route</h2>
+      <div id="apMap" class="ap-map"></div>
+      <p class="ap-routeinfo" id="apRouteInfo">—</p>
+    </section>
+    <section>
+      <div class="ap-grid2">
+        <div class="ap-field"><label data-i18n="f_date">Date</label><input id="apDate" type="date"></div>
+        <div class="ap-field"><label data-i18n="ap_time">Time</label><input id="apTime" type="time" value="10:00"></div>
+        <div class="ap-field"><label data-i18n="ap_flight">Flight number</label><input id="apFlight" type="text" data-i18n-ph="ap_flight_ph" placeholder="e.g. NH123 (optional)"></div>
+        <div class="ap-field"><label data-i18n="f_pax">Passengers</label><input id="apPax" type="number" min="1" max="9" value="2"></div>
+      </div>
+    </section>
+    <section>
+      <h2 data-i18n="pd_tiers_h">Price by vehicle</h2>
+      <div class="ap-tiers">
+        <button type="button" class="ap-tier on" data-tier="0"><span class="t" data-i18n="pd_seat5">5-seater</span><span class="p" id="apTierPrice0">—</span></button>
+        <button type="button" class="ap-tier" data-tier="1"><span class="t" data-i18n="pd_seat7">7-seater</span><span class="p" id="apTierPrice1">—</span></button>
+        <button type="button" class="ap-tier" data-tier="2"><span class="t" data-i18n="pd_seat9">9-seater</span><span class="p" id="apTierPrice2">—</span></button>
+      </div>
+    </section>
+  </div>
+  <aside class="pd-book">
+    <h3 data-i18n="ap_summary_h">Your transfer</h3>
+    <div class="ap-sum">
+      <div><span data-i18n="ap_from_h">From</span><b id="apSumFrom">Kansai International (KIX)</b></div>
+      <div><span data-i18n="ap_to_h">To</span><b id="apSumTo">—</b></div>
+      <div><span data-i18n="f_date">Date</span><b id="apSumDate">—</b></div>
+      <div><span data-i18n="ap_time">Time</span><b id="apSumTime">—</b></div>
+      <div><span data-i18n="ap_flight">Flight number</span><b id="apSumFlight">—</b></div>
+      <div><span data-i18n="f_pax">Passengers</span><b id="apSumPax">2</b></div>
+      <div><span data-i18n="f_vehicle">Vehicle</span><b id="apSumVehicle">5-seater</b></div>
+    </div>
+    <div class="pd-price" id="apSumPrice">—</div>
+    <p class="pd-note" data-i18n="ap_note">Price is per vehicle, not per person. Meet &amp; greet at arrivals included.</p>
+    <a class="btn" id="apBookBtn" href="contact.html?cat=airport" data-i18n="ap_book">Book this transfer</a>
+    <div class="ap-msg" id="apMsg" data-i18n="ap_need_both">Pick an airport and a destination first</div>
+  </aside>
+</div>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>OK TRAVEL INTERNATIONAL</h4>
+      <p data-i18n="foot1">Kansai private car charter &amp; custom tours.<br>Osaka, Japan</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot2h">Company</h4>
+      <p data-i18n="foot2">Company name, address and travel registration number to be added once confirmed.</p>
+    </div>
+    <div>
+      <h4 data-i18n="foot3h">Contact</h4>
+      <p data-i18n="foot3">Enquiries via the form on the Contact page.<br>We reply within 24 hours.</p>
+    </div>
+  </div>
+  <p class="copy" data-i18n="copy">© 2026 OK Travel International. All rights reserved.</p>
+</footer>
+<script src="vendor/leaflet.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
